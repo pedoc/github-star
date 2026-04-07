@@ -1,0 +1,42 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap');
+
+:root {
+  --bg-0: #f3f7ff;
+  --bg-1: #eef4ff;
+  --bg-2: #ffffff;
+  --line: #dbe7ff;
+  --line-strong: #bfd6ff;
+  --text-main: #12223b;
+  --text-subtle: #50607b;
+  --brand: #1f6feb;
+  --brand-strong: #1555c0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 0% 0%, #d6e6ff 0%, transparent 34%),
+    radial-gradient(circle at 100% 0%, #cde9ff 0%, transparent 28%),
+    linear-gradient(180deg, var(--bg-0), var(--bg-1) 36%, #f8fbff 100%);
+  color: var(--text-main);
+  min-height: 100vh;
+  font-family: 'Manrope', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  letter-spacing: 0.1px;
+}
+
+a {
+  color: var(--brand);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--brand-strong);
+}
+
+#app {
+  min-height: 100vh;
+}

@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(sqlite3 data/github-stars.db \"SELECT username, synced_count, last_full_sync_at FROM users ORDER BY updated_at DESC LIMIT 5;\")",
+      "Bash(node debug_db.js)",
+      "Bash(node -e \"const db = require\\('better-sqlite3'\\)\\('./data/github-stars.db'\\); console.log\\('Tables:', db.prepare\\(\\\\\"SELECT name FROM sqlite_master WHERE type='table' ORDER BY name\\\\\"\\).all\\(\\).map\\(t => t.name\\).join\\(', '\\)\\); db.close\\(\\);\")",
+      "Bash(node -e \"const db = require\\('better-sqlite3'\\)\\('./data/github-stars.db'\\); console.log\\('own_star_cache schema:', db.prepare\\(\\\\\"SELECT sql FROM sqlite_master WHERE type='table' AND name='own_star_cache'\\\\\"\\).get\\(\\)?.sql\\); db.close\\(\\);\")",
+      "Bash(node -e \"const db = require\\('better-sqlite3'\\)\\('./data/github-stars.db'\\); const users = db.prepare\\('SELECT username, synced_count, last_full_sync_at FROM users ORDER BY updated_at DESC'\\).all\\(\\); console.log\\('Users:', users\\); const repoCount = db.prepare\\('SELECT COUNT\\(*\\) as count FROM repos'\\).get\\(\\); console.log\\('Total repos:', repoCount.count\\); const starCount = db.prepare\\('SELECT COUNT\\(*\\) as count FROM user_stars'\\).get\\(\\); console.log\\('Total user_stars:', starCount.count\\); db.close\\(\\);\")",
+      "Bash(node test_backend.js)",
+      "Bash(node validate.js)",
+      "Bash(npm install:*)"
+    ]
+  }
+}
