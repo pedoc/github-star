@@ -716,7 +716,7 @@ async function translateCurrentPageDescriptions() {
   translatingDescriptions.value = true;
   try {
     // 依次翻译多个批次；每个批次完成后立即写回界面
-    const batchSize = 1;
+    const batchSize = 5;
     let appliedCount = 0;
     
     for (let i = 0; i < candidates.length; i += batchSize) {

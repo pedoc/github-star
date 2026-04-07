@@ -58,7 +58,6 @@ async function translateBatch(texts, targetLang = 'zh-CN') {
     unique.set(source, source);
   }
 
-  console.log(`[翻译] 批量翻译: ${list.length} 条输入，${unique.size} 条唯一`);
   const translatedMap = new Map();
 
   // 依次翻译（避免 API 限流）
